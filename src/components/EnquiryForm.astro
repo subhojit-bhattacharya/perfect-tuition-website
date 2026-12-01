@@ -26,7 +26,7 @@ const bandData = BANDS.map((b) => ({
 ---
 
 <form
-  id="enquiry-form"
+  id="enquiry-form-element"
   class="space-y-6"
   novalidate
   data-endpoint={API_ENDPOINT}
@@ -162,7 +162,7 @@ const bandData = BANDS.map((b) => ({
 </div>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>("#enquiry-form");
+  const form = document.querySelector<HTMLFormElement>("#enquiry-form-element");
   if (form) {
     const endpoint = form.dataset.endpoint!;
     const waNumber = form.dataset.wa!;
