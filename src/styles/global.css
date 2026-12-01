@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/*
+ * Brand Palette extracted from media-profile.jpeg + Websmith Design System:
+ * - Cerulean Blue (#00aeed / #0095cc): Primary accent, CTAs, interactive highlights
+ * - Warm Amber (#f5951c): Secondary accent (ratings, badges, subtle highlights)
+ * - Slate Navy (#315179) & Deep Navy (#0a1320): Headings, dark band, footer
+ * - Soft Gray (#f5f7fa) & Hero Gray (#f7f8fa): Section rhythm & surfaces
+ */
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-brand-50: #e6f7fe;
+  --color-brand-100: #ccf0fd;
+  --color-brand-200: #99e0fb;
+  --color-brand-500: #00aeed;
+  --color-brand-600: #0095cc;
+  --color-brand-700: #0077a6;
+  --color-brand-900: #315179;
+
+  --color-navy: #0a1320;
+  --color-navy-2: #121e31;
+
+  --color-accent-400: #f7a844;
+  --color-accent-500: #f5951c;
+
+  --color-alert-500: #dc2626;
+  --color-alert-600: #b91c1c;
+
+  --color-ink: #0a1320;
+  --color-ink-soft: #4a5566;
+  --color-line: #dce2ea;
+  --color-line-2: #cbd3df;
+  --color-soft: #f5f7fa;
+  --color-hero: #f7f8fa;
+}
+
+:root {
+  --ws-navy: #0a1320;
+  --ws-navy-2: #121e31;
+  --ws-brand: #00aeed;
+  --ws-brand-dark: #008ec4;
+  --ws-amber: #f5951c;
+  --ws-slate: #315179;
+  --ws-text: #4a5566;
+  --ws-muted: #7a8699;
+  --ws-line: #dce2ea;
+  --ws-bg-soft: #f5f7fa;
+  --ws-bg-hero: #f7f8fa;
+  --ws-radius: 28px;
+  --ws-wrap: 1180px;
+  --ws-gutter: clamp(20px, 4vw, 40px);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ws-navy);
+  background: #ffffff;
+}
+
+/* Anchor targets must not land under the sticky header */
+:target {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Websmith container */
+.ws-wrap {
+  width: 100%;
+  max-width: var(--ws-wrap);
+  margin-inline: auto;
+  padding-inline: var(--ws-gutter);
+}
+
+/* Display typography */
+.ws-h1 {
+  font-size: clamp(2.45rem, 5.2vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--ws-navy);
+}
+
+.ws-h2 {
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ws-navy);
+}
+
+.ws-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ws-brand-dark);
+}
+
+/* Section rhythms & subtle blobs */
+.ws-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(62% 55% at 80% 10%, rgba(0, 174, 237, 0.12), transparent 70%),
+    radial-gradient(50% 45% at 12% 85%, rgba(245, 149, 28, 0.08), transparent 70%),
+    var(--ws-bg-hero);
+  border-bottom: 1px solid var(--ws-line);
+}
+
+.ws-sec {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.ws-sec--blob {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(45% 45% at 92% 20%, rgba(0, 174, 237, 0.07), transparent 70%),
+    radial-gradient(40% 40% at 6% 80%, rgba(49, 81, 121, 0.05), transparent 70%),
+    #ffffff;
+}
+
+.ws-sec--soft {
+  background: var(--ws-bg-soft);
+  border-block: 1px solid var(--ws-line);
+}
+
+.ws-card {
+  border-radius: var(--ws-radius);
+  border: 1px solid var(--ws-line);
+  background: #ffffff;
+  box-shadow: 0 10px 30px -18px rgba(10, 19, 32, 0.14);
+}
+
+/* Pill buttons */
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ws-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ws-btn--primary {
+  background: var(--ws-brand);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -10px rgba(0, 174, 237, 0.65);
+}
+
+.ws-btn--primary:hover {
+  background: var(--ws-brand-dark);
+}
+
+.ws-btn--outline {
+  background: #ffffff;
+  color: var(--ws-navy);
+  border: 1px solid var(--color-line-2);
+}
+
+.ws-btn--outline:hover {
+  border-color: var(--ws-brand);
+  color: var(--ws-brand-dark);
+}
+
+/* Marquee strip (.mq) */
+.ws-mq {
+  overflow: hidden;
+  background: #ffffff;
+  border-bottom: 1px solid var(--ws-line);
+  padding-block: 18px;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ws-mq__track {
+  display: flex;
+  width: max-content;
+  gap: 2.25rem;
+  animation: ws-marquee 34s linear infinite;
+}
+
+.ws-mq:hover .ws-mq__track {
+  animation-play-state: paused;
+}
+
+@keyframes ws-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-mq__track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+}
+
+/* Interactive Rows (.lz__row) — unnumbered */
+.ws-lz__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 22px;
+  border: 1px solid var(--ws-line);
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ws-lz__row:hover {
+  border-color: var(--ws-brand);
+  box-shadow: 0 18px 36px -24px rgba(0, 174, 237, 0.35);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 768px) {
+  .ws-lz__row {
+    grid-template-columns: 240px 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
+/* Dark Navy Highlight Band (.check) */
+.ws-check {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ws-radius);
+  background:
+    radial-gradient(55% 80% at 88% 20%, rgba(0, 174, 237, 0.22), transparent 65%),
+    radial-gradient(45% 70% at 10% 90%, rgba(245, 149, 28, 0.14), transparent 65%),
+    var(--ws-navy);
+  color: #ffffff;
+}
+
+/* Brand Accent CTA Band (.cta-sec) */
+.ws-cta-sec {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(50% 80% at 85% 15%, rgba(245, 149, 28, 0.22), transparent 65%),
+    linear-gradient(135deg, #0095cc 0%, #00aeed 55%, #315179 100%);
+  color: #ffffff;
+}

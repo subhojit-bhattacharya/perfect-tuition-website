@@ -1,0 +1,10 @@
+node_modules/
+worker/node_modules/
+dist/
+.astro/
+.firecrawl/
+.wrangler/
+worker/.wrangler/
+.env
+.env.*
+.DS_Store

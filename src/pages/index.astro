@@ -1,0 +1,238 @@
+---
+/**
+ * Homepage — Websmith layout & design system blended with Perfect Tuition's
+ * hyperlocal above-the-fold facts and 100% factual business data.
+ */
+import Base from "../layouts/Base.astro";
+import ConversionBlock from "../components/ConversionBlock.astro";
+import { BANDS, BUSINESS, WHATSAPP_DEFAULT } from "../data/business.ts";
+import { path } from "../lib/paths.ts";
+
+const allSubjects = Array.from(new Set(BANDS.flatMap((b) => b.subjects)));
+
+const bandAnchor = (id: string) =>
+  id === "junior" ? "coaching-centre/#junior" : `coaching-centre/#${id}`;
+---
+
+<Base
+  title="Perfect Tuition — ICSE & CBSE coaching in Dum Dum Park, Kolkata"
+  description="Small-batch coaching for classes 3–10, ICSE and CBSE, in Dum Dum Park, Kolkata. Teaching since 2012. Call 062911 65454."
+>
+  <!-- Editorial Hero + Hyperlocal Above-the-Fold Facts -->
+  <section class="ws-hero py-14 sm:py-20 lg:py-24">
+    <div class="ws-wrap">
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="ws-h1">
+          Coaching for <span class="text-brand-500">ICSE &amp; CBSE</span>, classes 3–10<span
+            class="text-accent-500">.</span
+          >
+        </h1>
+
+        <p class="mt-5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-base text-ink-soft sm:text-lg">
+          <span>Small-batch in-person tuition</span>
+          <span aria-hidden="true">·</span>
+          <a
+            href={BUSINESS.googleProfileUrl}
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 font-medium text-navy transition hover:text-brand-600"
+          >
+            <span class="font-bold">{BUSINESS.rating}</span>
+            <span aria-hidden="true" class="text-accent-500">★</span>
+            <span>average on Google</span>
+          </a>
+        </p>
+
+        <div class="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
+          <a
+            href={`tel:${BUSINESS.phoneE164}`}
+            class="ws-btn ws-btn--primary px-8 py-4 text-base sm:text-lg"
+          >
+            Call {BUSINESS.phoneDisplay}
+          </a>
+          <a
+            href={WHATSAPP_DEFAULT}
+            class="ws-btn bg-green-600 px-8 py-4 text-base text-white shadow-lg shadow-green-600/20 hover:bg-green-700 sm:text-lg"
+          >
+            WhatsApp
+          </a>
+        </div>
+
+        <div class="mt-10 flex justify-center">
+          <a
+            href="#what-we-teach"
+            aria-label="Scroll to subjects and classes"
+            class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink-soft shadow-xs transition hover:border-brand-500 hover:text-brand-600"
+          >
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee Strip: Subject Names -->
+  <section class="ws-mq" aria-label="Subjects taught">
+    <div class="ws-mq__track">
+      {
+        [...allSubjects, ...allSubjects].map((subject) => (
+          <span class="inline-flex items-center gap-3 text-sm font-semibold tracking-tight text-ink-soft">
+            <span class="size-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+            <span>{subject}</span>
+          </span>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Interactive Rows: 3 Class Bands (Unnumbered) -->
+  <section id="what-we-teach" class="ws-sec ws-sec--blob scroll-mt-20">
+    <div class="ws-wrap">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="ws-eyebrow">Classes &amp; Boards</span>
+          <h2 class="ws-h2 mt-2">
+            What we teach<span class="text-brand-500">.</span>
+          </h2>
+        </div>
+        <a
+          href={path("coaching-centre/")}
+          class="inline-flex items-center gap-2 text-sm font-bold text-brand-600 transition hover:text-brand-700"
+        >
+          <span>See the full subject list and batch timings</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-10 space-y-4">
+        {
+          BANDS.map((band) => (
+            <a href={path(bandAnchor(band.id))} class="ws-lz__row group">
+              <div>
+                <span class="inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
+                  {band.tag}
+                </span>
+                <h3 class="mt-2.5 text-xl font-extrabold tracking-tight text-navy sm:text-2xl">
+                  {band.label}
+                </h3>
+                <p class="mt-1 text-sm font-semibold text-ink-soft">{band.boards}</p>
+                {band.note && <p class="mt-1 text-xs text-ink-soft">{band.note}</p>}
+              </div>
+
+              <ul class="flex flex-wrap gap-2">
+                {band.subjects.map((s) => (
+                  <li class="rounded-full border border-line bg-soft px-3 py-1 text-xs font-medium text-navy">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+
+              <span
+                class="hidden size-10 items-center justify-center rounded-full border border-line text-navy transition group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-white md:inline-flex"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Navy Highlight Band -->
+  <section class="ws-sec pt-0">
+    <div class="ws-wrap">
+      <div class="ws-check grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-12 lg:p-16">
+        <div class="lg:col-span-7">
+          <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Personal attention that helps your child <span class="text-brand-500">stay ahead</span>.
+          </h2>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
+            ICSE &amp; CBSE focused small batches mean we notice immediately when a student stops
+            keeping up. Ring us for five minutes to talk through your child's class, board, and
+            subjects.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href={`tel:${BUSINESS.phoneE164}`} class="ws-btn ws-btn--primary px-6 py-3 text-sm">
+              Call {BUSINESS.phoneDisplay}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center">
+          <img
+            src={path("mascot-graduation.png")}
+            width="853"
+            height="1472"
+            loading="lazy"
+            alt="Smiling student in graduation gown holding a diploma"
+            class="max-h-96 w-auto drop-shadow-2xl"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timings, fee band and location (Websmith .sec--soft 3-column cards) -->
+  <section class="ws-sec ws-sec--soft">
+    <div class="ws-wrap">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="ws-card p-7">
+          <span class="inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
+            Schedule
+          </span>
+          <h2 class="mt-4 text-xl font-extrabold tracking-tight text-navy">Batch timings</h2>
+          <dl class="mt-5 space-y-2.5 text-sm">
+            {
+              BUSINESS.batches.map((b) => (
+                <div class="flex justify-between gap-4 border-b border-line pb-2.5">
+                  <dt class="text-ink-soft">{b.label}</dt>
+                  <dd class="font-bold tabular-nums text-navy">{b.time}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-4 text-sm font-medium text-ink-soft">{BUSINESS.batchDays}.</p>
+        </div>
+
+        <div class="ws-card p-7">
+          <span class="inline-flex rounded-full bg-accent-400/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-navy">
+            Tuition Fee
+          </span>
+          <h2 class="mt-4 text-xl font-extrabold tracking-tight text-navy">Fees</h2>
+          <p class="mt-4 text-2xl font-extrabold tracking-tight text-navy">{BUSINESS.fee}</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+            Small batches, so every child gets attention. Ring for the exact figure for your
+            child's class and subjects.
+          </p>
+        </div>
+
+        <div class="ws-card p-7">
+          <span class="inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
+            Dum Dum Park
+          </span>
+          <h2 class="mt-4 text-xl font-extrabold tracking-tight text-navy">Where we are</h2>
+          <address class="mt-4 text-sm not-italic leading-relaxed text-ink-soft">
+            {BUSINESS.address.line1}<br />
+            {BUSINESS.address.line2}<br />
+            {BUSINESS.address.line3}<br />
+            {BUSINESS.address.locality} {BUSINESS.address.postalCode}
+          </address>
+          <p class="mt-5">
+            <a
+              href={path("contact/")}
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition hover:text-brand-700"
+            >
+              <span>Map and directions</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ConversionBlock />
+</Base>

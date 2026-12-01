@@ -1,0 +1,15 @@
+name = "perfect-tuition-enquiries"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://perfect-tuition.co.in,http://localhost:4321"
+
+# Create the D1 database once with:
+#   npx wrangler d1 create perfect_tuition_enquiries
+# Then paste the returned database_id below and run:
+#   npm run db:init:remote
+[[d1_databases]]
+binding = "DB"
+database_name = "perfect_tuition_enquiries"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

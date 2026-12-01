@@ -1,0 +1,103 @@
+---
+/**
+ * NAP block, hours, privacy link, OpenStreetMap attribution.
+ * Styled in Websmith's dark navy (.ft) footer system.
+ */
+import { BUSINESS } from "../data/business.ts";
+import { path, ROOT } from "../lib/paths.ts";
+---
+
+<footer class="bg-navy text-white">
+  <div class="ws-wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href={ROOT} class="inline-flex items-center gap-3">
+        <img
+          src={path("logo.jpeg")}
+          alt={`${BUSINESS.name} logo`}
+          width="42"
+          height="42"
+          class="size-10 rounded-xl bg-white object-cover"
+        />
+        <span class="text-lg font-extrabold tracking-tight text-white">{BUSINESS.name}</span>
+      </a>
+      <p class="mt-4 text-sm leading-relaxed text-slate-300">
+        Small-batch ICSE &amp; CBSE coaching in Dum Dum Park, Kolkata. Teaching since{" "}
+        {BUSINESS.founded}.
+      </p>
+      <p class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+        <span class="text-accent-500" aria-hidden="true">★</span>
+        <span>{BUSINESS.rating} average on Google</span>
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Location &amp; Phone</h2>
+      <address class="mt-4 text-sm not-italic leading-relaxed text-slate-300">
+        {BUSINESS.address.line1}<br />
+        {BUSINESS.address.line2}<br />
+        {BUSINESS.address.line3}<br />
+        {BUSINESS.address.locality}, {BUSINESS.address.region} {BUSINESS.address.postalCode}
+      </address>
+      <p class="mt-3 text-sm">
+        <a href={`tel:${BUSINESS.phoneE164}`} class="font-bold text-brand-500 hover:underline">
+          {BUSINESS.phoneDisplay}
+        </a>
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Timings</h2>
+      <dl class="mt-4 space-y-2 text-sm text-slate-300">
+        {
+          BUSINESS.batches.map((b) => (
+            <div class="flex justify-between gap-4 border-b border-white/10 pb-2">
+              <dt>{b.label}</dt>
+              <dd class="font-semibold tabular-nums text-white">{b.time}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-3 text-sm text-slate-300">Batches run {BUSINESS.batchDays}.</p>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Explore</h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+        <li>
+          <a href={path("coaching-centre/")} class="transition hover:text-brand-500">
+            Coaching Centre
+          </a>
+        </li>
+        <li>
+          <a href={path("about/")} class="transition hover:text-brand-500">About</a>
+        </li>
+        <li>
+          <a href={path("contact/")} class="transition hover:text-brand-500">Contact</a>
+        </li>
+        <li>
+          <a href={path("privacy/")} class="transition hover:text-brand-500">
+            Privacy &amp; your rights
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div
+      class="ws-wrap flex flex-col gap-2 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {new Date().getFullYear()} {BUSINESS.name}. Teaching since {BUSINESS.founded}.</p>
+      <p>
+        Map data ©
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          class="underline hover:text-white"
+          rel="noopener"
+        >
+          OpenStreetMap contributors
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

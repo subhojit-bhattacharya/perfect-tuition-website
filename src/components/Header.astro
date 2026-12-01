@@ -1,0 +1,138 @@
+---
+import { BUSINESS, NAV } from "../data/business.ts";
+import { path, ROOT } from "../lib/paths.ts";
+
+const coachingDropdown = [
+  { label: "Junior (Classes 3–8)", sub: "ICSE · CBSE · KV · WB", to: "coaching-centre/#junior" },
+  { label: "Humanities (Classes 9–10)", sub: "ICSE · CBSE", to: "coaching-centre/#humanities" },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-white/92 backdrop-blur-md">
+  <nav class="ws-wrap flex items-center justify-between py-3.5" aria-label="Main">
+    <a href={ROOT} class="flex items-center gap-3">
+      <img
+        src={path("logo.jpeg")}
+        alt={`${BUSINESS.name} logo`}
+        width="44"
+        height="44"
+        class="size-10 rounded-xl border border-line object-cover shadow-xs"
+      />
+      <div class="leading-tight">
+        <span class="block text-base font-extrabold tracking-tight text-navy sm:text-lg">
+          {BUSINESS.name}
+        </span>
+        <span class="hidden text-xs font-medium text-ink-soft sm:block">
+          Dum Dum Park · Since {BUSINESS.founded}
+        </span>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-6">
+      <ul class="hidden items-center gap-7 text-sm font-semibold text-ink-soft md:flex">
+        {
+          NAV.map((item) =>
+            item.to === "coaching-centre/" ? (
+              <li class="group relative">
+                <a
+                  href={path(item.to)}
+                  class="inline-flex items-center gap-1.5 py-2 transition hover:text-brand-600"
+                >
+                  <span>{item.label}</span>
+                  <svg
+                    class="size-3.5 text-ink-soft transition-transform duration-200 group-hover:rotate-180 group-hover:text-brand-600"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <div class="pointer-events-none invisible absolute left-1/2 top-full w-72 -translate-x-1/2 pt-2 opacity-0 transition-all duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
+                  <div class="rounded-2xl border border-line bg-white p-2 shadow-xl shadow-navy/10">
+                    {coachingDropdown.map((sub) => (
+                      <a
+                        href={path(sub.to)}
+                        class="block rounded-xl px-3.5 py-2.5 transition hover:bg-soft"
+                      >
+                        <span class="block text-sm font-bold text-navy">{sub.label}</span>
+                        <span class="block text-xs font-medium text-ink-soft">{sub.sub}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ) : (
+              <li>
+                <a href={path(item.to)} class="py-2 transition hover:text-brand-600">
+                  {item.label}
+                </a>
+              </li>
+            ),
+          )
+        }
+      </ul>
+
+      <a
+        href={path("contact/#enquiry-form")}
+        class="ws-btn ws-btn--primary hidden px-5 py-2.5 text-sm md:inline-flex"
+      >
+        Enquiry Form
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+        class="inline-flex size-10 items-center justify-center rounded-xl border border-line text-navy md:hidden"
+      >
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-white px-5 py-4 md:hidden">
+    <ul class="space-y-1 text-sm font-semibold text-navy">
+      <li>
+        <a href={path("coaching-centre/")} class="block rounded-xl px-3 py-2 hover:bg-soft">
+          Coaching Centre
+        </a>
+        <ul class="ml-3 space-y-1 border-l border-line pl-3 text-xs font-medium text-ink-soft">
+          {
+            coachingDropdown.map((sub) => (
+              <li>
+                <a href={path(sub.to)} class="block rounded-lg px-2.5 py-1.5 hover:bg-soft hover:text-brand-600">
+                  {sub.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </li>
+      <li>
+        <a href={path("about/")} class="block rounded-xl px-3 py-2 hover:bg-soft">About</a>
+      </li>
+      <li>
+        <a href={path("contact/")} class="block rounded-xl px-3 py-2 hover:bg-soft">Contact</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  btn?.addEventListener("click", () => {
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!expanded));
+    menu?.classList.toggle("hidden");
+  });
+</script>

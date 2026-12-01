@@ -1,0 +1,53 @@
+---
+/**
+ * Bottom CTA band styled after Websmith's .cta-sec, using Perfect Tuition's
+ * Cerulean Blue + Slate Navy + Warm Amber brand accent palette.
+ */
+import { BUSINESS, WHATSAPP_DEFAULT } from "../data/business.ts";
+import { path } from "../lib/paths.ts";
+
+interface Props {
+  showFormLink?: boolean;
+}
+const { showFormLink = true } = Astro.props;
+---
+
+<section class="ws-cta-sec py-16 sm:py-20">
+  <div class="ws-wrap text-center">
+    <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+      Call hours: {BUSINESS.callHours}
+    </span>
+    <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+      Talk to us.
+    </h2>
+    <p class="mx-auto mt-3 max-w-xl text-base text-white/90 sm:text-lg">
+      The quickest way to get an answer about your child's class and subjects is to ring.
+    </p>
+
+    <div class="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
+      <a
+        href={`tel:${BUSINESS.phoneE164}`}
+        class="ws-btn bg-white px-7 py-4 text-base text-navy shadow-lg shadow-navy/15 hover:bg-accent-400 hover:text-navy"
+      >
+        Call {BUSINESS.phoneDisplay}
+      </a>
+      <a
+        href={WHATSAPP_DEFAULT}
+        class="ws-btn bg-green-600 px-7 py-4 text-base text-white shadow-lg shadow-navy/15 hover:bg-green-700"
+      >
+        Message on WhatsApp
+      </a>
+    </div>
+
+    {
+      showFormLink && (
+        <p class="mt-6 text-sm text-white/90">
+          Prefer to write?{" "}
+          <a href={path("contact/")} class="font-bold text-white underline underline-offset-4">
+            Send an enquiry instead
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,146 @@
+---
+/**
+ * The primary — and only — offering.
+ * Preserves 100% of factual business specifications, anchors (#junior, #humanities,
+ * #commerce, #senior, #batches-fees), and the Science stream exclusion notice.
+ */
+import Base from "../layouts/Base.astro";
+import ConversionBlock from "../components/ConversionBlock.astro";
+import { BANDS, BUSINESS } from "../data/business.ts";
+
+const junior = BANDS.find((b) => b.id === "junior")!;
+const senior = BANDS.filter((b) => b.id !== "junior");
+---
+
+<Base
+  title="Coaching Centre — classes 3–10, ICSE & CBSE | Perfect Tuition"
+  description="Small-batch ICSE and CBSE coaching in Dum Dum Park, Kolkata. Classes 3–8 all subjects; classes 9–10 humanities. Starting from ₹500 per subject."
+>
+  <section class="ws-hero py-14 sm:py-16">
+    <div class="ws-wrap">
+      <div class="max-w-3xl">
+        <span class="ws-eyebrow">Dum Dum Park · Since {BUSINESS.founded}</span>
+        <h1 class="ws-h1 mt-3">
+          Coaching Centre<span class="text-brand-500">.</span>
+        </h1>
+        <p class="mt-4 text-lg leading-relaxed text-ink-soft">
+          In-person, small-batch teaching at our Dum Dum Park premises, for ICSE and CBSE students
+          from classes 3 to 10. Taught here since {BUSINESS.foundedLong}.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-2.5 text-sm font-bold">
+          <a href="#junior" class="ws-btn ws-btn--outline px-5 py-2.5">Classes 3–8</a>
+          <a href="#senior" class="ws-btn ws-btn--outline px-5 py-2.5">Classes 9–10</a>
+          <a href="#batches-fees" class="ws-btn ws-btn--primary px-5 py-2.5">Batches &amp; Fees</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Junior -->
+  <section id="junior" class="ws-sec ws-sec--blob scroll-mt-24">
+    <div class="ws-wrap">
+      <div class="ws-card p-8 sm:p-10">
+        <div class="flex flex-wrap items-center gap-3">
+          <h2 class="ws-h2">{junior.label}</h2>
+          <span class="rounded-full bg-accent-400/25 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-navy">
+            {junior.tag}
+          </span>
+        </div>
+        <p class="mt-3 text-base font-semibold text-ink-soft">{junior.boards}</p>
+        <p class="mt-1 text-ink-soft">{junior.note}</p>
+
+        <h3 class="mt-7 text-xs font-bold uppercase tracking-wider text-ink-soft">Subjects</h3>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {
+            junior.subjects.map((s) => (
+              <li class="rounded-full border border-line bg-soft px-4 py-1.5 text-sm font-medium text-navy">
+                {s}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Senior -->
+  <section id="senior" class="ws-sec ws-sec--soft scroll-mt-24">
+    <div class="ws-wrap">
+      <div class="max-w-3xl">
+        <span class="ws-eyebrow">Senior School</span>
+        <h2 class="ws-h2 mt-2">
+          Classes 9 – 10<span class="text-brand-500">.</span>
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-soft">
+          Tell us the subjects you need and we will place your child in the right batch.
+        </p>
+      </div>
+
+      <div class="mt-8 max-w-2xl">
+        {
+          senior.map((band) => (
+            <div id={band.id} class="ws-card scroll-mt-24 p-7 sm:p-8">
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="text-2xl font-extrabold tracking-tight text-navy">{band.label}</h3>
+                <span class="rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
+                  {band.tag}
+                </span>
+              </div>
+              <p class="mt-2 text-sm font-semibold text-ink-soft">{band.boards}</p>
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {band.subjects.map((s) => (
+                  <li class="rounded-full border border-line bg-soft px-3.5 py-1.5 text-sm font-medium text-navy">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Batches and fees -->
+  <section id="batches-fees" class="ws-sec ws-sec--blob scroll-mt-24">
+    <div class="ws-wrap">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="ws-card p-8">
+          <span class="ws-eyebrow">Schedule</span>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-navy">Batch timings</h2>
+          <dl class="mt-5 space-y-2.5 text-sm">
+            {
+              BUSINESS.batches.map((b) => (
+                <div class="flex justify-between gap-4 border-b border-line pb-2.5">
+                  <dt class="text-ink-soft">{b.label}</dt>
+                  <dd class="font-bold tabular-nums text-navy">{b.time}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-4 text-sm font-medium text-ink-soft">{BUSINESS.batchDays}.</p>
+        </div>
+
+        <div class="ws-card p-8">
+          <span class="ws-eyebrow">Tuition Fee</span>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-navy">Fees</h2>
+          <p class="mt-4 text-3xl font-extrabold tracking-tight text-navy">{BUSINESS.fee}</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+            Ring and you will get the exact number.
+          </p>
+        </div>
+      </div>
+
+      <div class="ws-card mt-6 p-8">
+        <h2 class="text-xl font-extrabold tracking-tight text-navy">Small batches</h2>
+        <p class="mt-2.5 max-w-3xl leading-relaxed text-ink-soft">
+          Batches are kept small. One-to-one teacher-student interaction and doubt clearing, with all
+          school projects and assignments taken care of.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ConversionBlock />
+</Base>

@@ -1,0 +1,117 @@
+---
+import Base from "../layouts/Base.astro";
+import ConversionBlock from "../components/ConversionBlock.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+import { BUSINESS, WHATSAPP_DEFAULT } from "../data/business.ts";
+import { path } from "../lib/paths.ts";
+---
+
+<Base
+  title="Contact Perfect Tuition — Dum Dum Park, Kolkata"
+  description="Call 062911 65454, message on WhatsApp, or send an enquiry. Perfect Tuition, Arnab Apartment, 444 Dum Dum Park Road, Kolkata 700055."
+>
+  <section class="ws-hero py-14 sm:py-16">
+    <div class="ws-wrap">
+      <div class="max-w-3xl">
+        <span class="ws-eyebrow">Call hours: {BUSINESS.callHours}</span>
+        <h1 class="ws-h1 mt-3">
+          Contact us<span class="text-brand-500">.</span>
+        </h1>
+        <p class="mt-4 text-lg text-ink-soft">Ringing is the fastest way to get an answer.</p>
+
+        <div class="mt-8 flex flex-col gap-3.5 sm:flex-row">
+          <a
+            href={`tel:${BUSINESS.phoneE164}`}
+            class="ws-btn ws-btn--primary px-7 py-4 text-base sm:text-lg"
+          >
+            Call {BUSINESS.phoneDisplay}
+          </a>
+          <a
+            href={WHATSAPP_DEFAULT}
+            class="ws-btn bg-green-600 px-7 py-4 text-base text-white shadow-lg shadow-green-600/20 hover:bg-green-700 sm:text-lg"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws-sec ws-sec--soft">
+    <div class="ws-wrap grid gap-6 md:grid-cols-2">
+      <div class="ws-card p-8">
+        <span class="ws-eyebrow">Address</span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-navy">Where we are</h2>
+        <address class="mt-4 text-sm not-italic leading-relaxed text-ink-soft">
+          {BUSINESS.address.line1}<br />
+          {BUSINESS.address.line2}<br />
+          {BUSINESS.address.line3}<br />
+          {BUSINESS.address.locality}, {BUSINESS.address.region} {BUSINESS.address.postalCode}
+        </address>
+        <p class="mt-4 text-sm">
+          <a href={`tel:${BUSINESS.phoneE164}`} class="font-bold text-brand-600 hover:underline">
+            {BUSINESS.phoneDisplay}
+          </a>
+        </p>
+        <p class="mt-4 border-t border-line pt-3 text-xs text-ink-soft">
+          Listed on Google as “{BUSINESS.legalListingName}”.
+        </p>
+      </div>
+
+      <div class="ws-card p-8">
+        <span class="ws-eyebrow">Schedule</span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-navy">Timings</h2>
+        <dl class="mt-4 space-y-2.5 text-sm">
+          {
+            BUSINESS.batches.map((b) => (
+              <div class="flex justify-between gap-4 border-b border-line pb-2.5">
+                <dt class="text-ink-soft">{b.label}</dt>
+                <dd class="font-bold tabular-nums text-navy">{b.time}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="mt-4 text-sm font-medium text-ink-soft">Batches run {BUSINESS.batchDays}.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws-sec ws-sec--blob">
+    <div class="ws-wrap max-w-4xl">
+      <h2 class="text-2xl font-extrabold tracking-tight text-navy">Find us</h2>
+      <a
+        href={BUSINESS.mapsUrl}
+        rel="noopener"
+        class="mt-4 block overflow-hidden rounded-3xl border border-line shadow-sm transition hover:border-brand-500"
+      >
+        <img
+          src={path("map-dum-dum-park.png")}
+          width="800"
+          height="500"
+          loading="lazy"
+          alt={`Map showing Perfect Tuition at ${BUSINESS.addressOneLine}`}
+          class="w-full"
+        />
+      </a>
+      <p class="mt-2.5 text-xs text-ink-soft">
+        Map data ©
+        <a href="https://www.openstreetmap.org/copyright" class="underline" rel="noopener">
+          OpenStreetMap contributors</a
+        >. Tap the map to open directions.
+      </p>
+
+      <div id="enquiry-form" class="ws-card mt-12 scroll-mt-24 p-7 sm:p-10">
+        <h2 class="text-2xl font-extrabold tracking-tight text-navy">Send an enquiry</h2>
+        <p class="mt-2 text-ink-soft">
+          Tell us your child's class and the subjects you need, and we will ring you back.
+        </p>
+
+        <div class="mt-8">
+          <EnquiryForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ConversionBlock showFormLink={false} />
+</Base>

@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import ConversionBlock from "../components/ConversionBlock.astro";
+import { BUSINESS } from "../data/business.ts";
+---
+
+<Base
+  title="About Perfect Tuition — Jayeeta Ma'am, Dum Dum Park"
+  description="Perfect Tuition was founded in Dum Dum Park in 2012 by Jayeeta Bhattacharya. Small-batch ICSE and CBSE coaching for classes 3–10."
+>
+  <section class="ws-hero py-14 sm:py-16">
+    <div class="ws-wrap">
+      <div class="max-w-3xl">
+        <span class="ws-eyebrow">Teaching since {BUSINESS.foundedLong}</span>
+        <h1 class="ws-h1 mt-3">
+          About Perfect Tuition<span class="text-brand-500">.</span>
+        </h1>
+        <p class="mt-5 text-lg leading-relaxed text-ink-soft">
+          Perfect Tuition has taught from the same location in Dum Dum Park since{" "}
+          {BUSINESS.foundedLong}. In that time the children who started in class 3 have finished
+          school, and a good number of the students are referred by passouts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws-sec ws-sec--blob">
+    <div class="ws-wrap grid gap-6 lg:grid-cols-2">
+      <div class="ws-card p-8">
+        <span class="ws-eyebrow">Founder &amp; Mentor</span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-navy">
+          {BUSINESS.ownerFamiliar}
+        </h2>
+        <p class="mt-4 leading-relaxed text-ink-soft">
+          {BUSINESS.owner} founded Perfect Tuition and mentors here. She is the person who answers
+          the phone when you ring — so the conversation about whether this is the right place for
+          your child happens with the person who will be teaching them.
+        </p>
+      </div>
+
+      <div class="ws-card p-8">
+        <span class="ws-eyebrow">Batch Size</span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-navy">
+          Why the batches are small
+        </h2>
+        <p class="mt-4 leading-relaxed text-ink-soft">
+          In a large batch a child who does not understand something has two options: interrupt
+          thirty other students, or stay quiet. Most stay quiet, and the gap compounds — by the
+          time it shows up in a test, three chapters have been built on top of it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws-sec ws-sec--soft">
+    <div class="ws-wrap">
+      <div class="max-w-3xl">
+        <span class="ws-eyebrow">Methodology</span>
+        <h2 class="ws-h2 mt-2">
+          How we teach<span class="text-brand-500">.</span>
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="ws-card p-7">
+          <h3 class="text-lg font-extrabold text-navy">Board-specific from the start</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-soft">
+            ICSE and CBSE ask for different things in the same subject, and a child is prepared
+            accordingly.
+          </p>
+        </div>
+
+        <div class="ws-card p-7">
+          <h3 class="text-lg font-extrabold text-navy">Writing, not just understanding</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-soft">
+            Regular written practice in every subject.
+          </p>
+        </div>
+
+        <div class="ws-card p-7">
+          <h3 class="text-lg font-extrabold text-navy">Parents are given regular feedback</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-soft">
+            If a child is not working, you will hear it from us.
+          </p>
+        </div>
+      </div>
+
+      <div class="ws-card mt-8 p-8">
+        <h2 class="text-xl font-extrabold tracking-tight text-navy">Please Visit</h2>
+        <p class="mt-2.5 max-w-3xl leading-relaxed text-ink-soft">
+          Call us to talk about your child's school, board, class, and subject details.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ConversionBlock />
+</Base>

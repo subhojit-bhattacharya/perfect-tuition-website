@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import { BUSINESS } from "../data/business.ts";
+---
+
+<Base
+  title="Privacy and your rights | Perfect Tuition"
+  description="What Perfect Tuition collects when you enquire, why, how long we keep it, and how to see, correct or delete it."
+>
+  <section class="ws-hero py-14 sm:py-16">
+    <div class="ws-wrap">
+      <div class="max-w-3xl">
+        <h1 class="ws-h1">
+          Privacy and your rights<span class="text-brand-500">.</span>
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws-sec ws-sec--blob">
+    <div class="ws-wrap max-w-3xl space-y-8 text-ink-soft">
+      <div class="ws-card p-8">
+        <h2 class="text-xl font-extrabold text-navy">Who we are</h2>
+        <p class="mt-3 leading-relaxed">
+          {BUSINESS.name} is a coaching centre at {BUSINESS.addressOneLine}.
+        </p>
+      </div>
+
+      <div class="ws-card p-8">
+        <h2 class="text-xl font-extrabold text-navy">What we collect</h2>
+        <p class="mt-3 leading-relaxed">When you send an enquiry we collect:</p>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5">
+          <li>your name</li>
+          <li>your phone number</li>
+          <li>the class you are asking about</li>
+          <li>the subjects you are asking about</li>
+          <li>anything you write in the message box</li>
+          <li>a record that you agreed to the notice, and which language you read it in</li>
+        </ul>
+        <p class="mt-4 leading-relaxed">
+          We ask you <strong class="font-bold text-navy">not</strong> to include your child's name,
+          school, or address, and we do not need them to answer your enquiry.
+        </p>
+        <p class="mt-4 leading-relaxed">
+          We do <strong class="font-bold text-navy">not</strong> collect or store your IP address.
+        </p>
+      </div>
+
+      <div class="ws-card p-8">
+        <h2 class="text-xl font-extrabold text-navy">Why we collect it</h2>
+        <p class="mt-3 leading-relaxed">
+          For one purpose only: to contact you about tuition for your child at {BUSINESS.name}. We
+          use it for no other purpose. We do not sell it, we do not advertise with it, and we do
+          not use it to build a profile of you or your child.
+        </p>
+      </div>
+
+      <div class="ws-card p-8">
+        <h2 class="text-xl font-extrabold text-navy">Your rights</h2>
+        <p class="mt-3 leading-relaxed">You can ask us at any time to:</p>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5">
+          <li><strong class="font-bold text-navy">See</strong> what we hold about you</li>
+          <li><strong class="font-bold text-navy">Correct</strong> anything that is wrong</li>
+          <li><strong class="font-bold text-navy">Delete</strong> it</li>
+          <li><strong class="font-bold text-navy">Withdraw</strong> your consent</li>
+        </ul>
+        <p class="mt-4 leading-relaxed">
+          Ring or write and tell us your phone number — the one you gave us.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          We reply within <strong class="font-bold text-navy">one month</strong>.
+        </p>
+      </div>
+
+      <div class="ws-card bg-soft p-8">
+        <h2 class="text-xl font-extrabold text-navy">Grievance Redressal</h2>
+        <p class="mt-3 leading-relaxed">File and track grievances by contacting us at:</p>
+        <p class="mt-3 leading-relaxed">
+          {BUSINESS.name}<br />
+          {BUSINESS.addressOneLine}
+        </p>
+        <p class="mt-3 leading-relaxed">
+          <a
+            href={`mailto:${BUSINESS.grievanceEmail}`}
+            class="font-bold text-brand-600 underline underline-offset-4"
+          >
+            {BUSINESS.grievanceEmail}
+          </a>
+          <br />
+          <a href={`tel:${BUSINESS.phoneE164}`} class="font-bold text-brand-600">
+            {BUSINESS.phoneDisplay}
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
