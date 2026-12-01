@@ -281,10 +281,9 @@ const bandData = BANDS.map((b) => ({
         website: String(data.get("website") ?? ""),
       };
 
-      // Four seconds, then give up. A parent staring at a spinner while the
-      // laptop is asleep is a lost enquiry.
+      // Ten seconds, then fall back to WhatsApp if the network or edge API is unreachable.
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 4000);
+      const timeout = setTimeout(() => controller.abort(), 10000);
 
       try {
         const response = await fetch(endpoint, {

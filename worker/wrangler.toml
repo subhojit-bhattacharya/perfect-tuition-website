@@ -12,4 +12,4 @@ ALLOWED_ORIGINS = "https://perfect-tuition.co.in,http://localhost:4321"
 [[d1_databases]]
 binding = "DB"
 database_name = "perfect_tuition_enquiries"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "32806c7a-d40a-42e6-b98e-73535f304f3c"
